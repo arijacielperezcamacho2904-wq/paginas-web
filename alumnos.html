@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CBTa 159 - Alumnos</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+  <style>
+    :root{--cbtn-green:#2f6b3f;--cbtn-green-2:#1f4f2b;--cbtn-yellow:#f2c94c;}
+    .hero{background:linear-gradient(90deg,var(--cbtn-green-2),var(--cbtn-green));}
+    .footer{background:#0b1220;color:#000}
+    .schedule-table th{background:rgba(47,107,63,.15);}
+
+    /* Animaciones/transiciones */
+    .fade-in-up{opacity:0;transform:translateY(14px);transition:opacity .6s ease, transform .6s ease;}
+    .fade-in-up.is-visible{opacity:1;transform:translateY(0);} 
+    .card-hover{transition:transform .25s ease, box-shadow .25s ease;}
+    .card-hover:hover{transform:translateY(-4px);box-shadow:0 .5rem 1rem rgba(0,0,0,.08)!important;}
+
+    .profile-img{
+      width:140px;height:140px;border-radius:999px;
+      object-fit:cover; border:3px solid rgba(47,107,63,.25);
+      background:#0c111c;
+      cursor:pointer;
+      transition:transform .15s ease, box-shadow .15s ease;
+    }
+    .profile-img:hover{
+      transform:scale(1.02);
+      box-shadow:0 .5rem 1rem rgba(0,0,0,.12)!important;
+    }
+    .img-zoom-overlay{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,.7);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      z-index:2000;
+      padding:24px;
+    }
+    .img-zoom-overlay.is-open{display:flex;}
+    .img-zoom-overlay .img-zoom-box{
+      max-width:900px;
+      width:100%;
+      background:transparent;
+      border-radius:16px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .img-zoom-overlay img{
+      width:100%;
+      height:auto;
+      max-height:80vh;
+      object-fit:contain;
+      border-radius:16px;
+      box-shadow:0 18px 50px rgba(0,0,0,.35);
+    }
+    .img-zoom-overlay .img-zoom-close{
+      position:absolute;
+      top:18px;
+      right:18px;
+    }
+    .img-zoom-overlay .img-zoom-hint{
+      position:absolute;
+      bottom:18px;
+      left:50%;
+      transform:translateX(-50%);
+      color:rgba(255,255,255,.85);
+      font-size:.9rem;
+    }
+
+    .time-chip{background:rgba(242,201,76,.15);border:1px solid rgba(242,201,76,.35);}
+    .break-chip{background:rgba(31,79,43,.12);border:1px dashed rgba(31,79,43,.55)}
+
+    .badge-sem{background:rgba(47,107,63,.12);border:1px solid rgba(47,107,63,.35);color:#1f4f2b;}
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark" style="background:linear-gradient(90deg,var(--cbtn-green-2),var(--cbtn-green))">
+    <div class="container-fluid">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <span class="logo-chip rounded-5 px-3 py-1 text-white fw-bold">CBTa 159</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link active" href="alumnos.html" aria-current="page">Alumno</a></li>
+          <li class="nav-item"><a class="nav-link" href="calificaciones.html">Calificaciones</a></li>
+          <li class="nav-item"><a class="nav-link" href="carreras-tecnicas.html">Carreras Técnicas</a></li>
+          <li class="nav-item"><a class="nav-link" href="deportes.html">Deportes</a></li>
+          <li class="nav-item"><a class="nav-link" href="eventos.html">Eventos Importantes</a></li>
+
+        </ul>
+        <div class="d-flex align-items-center gap-2">
+          <button class="btn btn-outline-warning" type="button" onclick="cbtaLogout()">Cerrar sesión</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero py-5">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <h1 class="display-6 fw-bold text-white">Perfil del Alumno</h1>
+          <p class="text-white-50 mb-0">Horario y rendimiento académico por carrera y semestre. (Demo localStorage)</p>
+        </div>
+        <div class="col-lg-5">
+          <div class="card border-0 shadow-lg">
+            <div class="card-body">
+              <div class="d-flex align-items-center justify-content-between gap-3 mb-2">
+                <div>
+                  <div class="fw-bold">Semestre actual</div>
+                  <div id="profileSemChip" class="badge rounded-pill badge-sem px-3 py-2">—</div>
+                </div>
+                <div class="text-end">
+                  <div class="small text-muted">Grado</div>
+                  <div id="profileGrado" class="fw-bold">—</div>
+                </div>
+              </div>
+              <div class="alert alert-info py-2 mb-0" role="alert">
+                Recreo fijo a las <strong>10:30</strong>. Clases de <strong>50 min</strong>.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="py-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="card shadow-sm card-hover">
+            <div class="card-body">
+              <div class="d-flex flex-column align-items-center text-center">
+                <img id="profileImg" class="profile-img mb-3" src="" alt="Foto de perfil" />
+                <h2 id="profileNombre" class="h5 fw-bold mb-1">—</h2>
+              </div>
+            </div>
+          </div>
+
+          <div id="imgZoomOverlay" class="img-zoom-overlay" aria-hidden="true">
+            <div class="img-zoom-box position-relative">
+              <button type="button" class="btn-close btn img-zoom-close" aria-label="Cerrar" onclick="cbtaCloseZoomImg()"></button>
+              <img id="imgZoomTarget" src="" alt="Imagen ampliada" />
+              <div class="img-zoom-hint">Clic en la X o ESC para cerrar</div>
+            </div>
+          </div>
+
+          <div class="card shadow-sm mt-4">
+            <div class="card-body">
+              <h3 class="h5 fw-bold">Carrera Tecnica</h3>
+              <div class="d-grid gap-2 mt-3">
+                <div id="profileCarrera" class="text-muted">—</div>
+
+                <div class="mt-3 w-100">
+                  <div class="mb-2">
+                    <div class="small text-muted mb-1">CURP</div>
+                    <div id="profileCurp" class="fw-bold">—</div>
+                  </div>
+
+                  <div class="input-group">
+                    <input id="profileFotoFile" class="form-control" type="file" accept="image/*" />
+                  </div>
+
+                  <div class="d-grid gap-2 mt-3">
+                    <button class="btn btn-success" type="button" onclick="cbtaSaveFoto()">Guardar foto</button>
+                    <button class="btn btn-outline-secondary" type="button" onclick="cbtaResetFoto()">Quitar foto</button>
+                  </div>
+
+                  <div class="form-text mt-2">La foto se guarda en este navegador (dataURL).</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card shadow-sm mt-4">
+            <div class="card-body">
+              <h3 class="h5 fw-bold">Acciones</h3>
+              <div class="d-grid gap-2 mt-3">
+                <a class="btn btn-warning" href="index.html">Ir a Inscripción</a>
+                <button class="btn btn-outline-warning" type="button" onclick="cbtaReinscripcion()">Reinscribirme</button>
+              </div>
+              <div class="alert alert-warning mt-3 mb-0" role="alert">
+                Para cambiar semestre debes ir a <strong>Inscripción/Reinscripción</strong> desde el inicio.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-8">
+          <div class="card shadow-sm card-hover mb-4">
+            <div class="card-body">
+              <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2">
+                <div>
+                  <h3 class="h4 fw-bold mb-1">Horario</h3>
+                  <div class="text-muted">8:00 a 16:00 · Clases 50 min · Recreo 10:30</div>
+                </div>
+                <div class="d-flex gap-2 align-items-center">
+                  <span class="badge time-chip rounded-pill px-3 py-2" id="horarioInfo">—</span>
+                </div>
+              </div>
+
+              <div class="table-responsive mt-4">
+                <table class="table table-bordered schedule-table align-middle mb-0">
+                  <thead>
+                    <tr>
+                      <th class="bg-white">Hora</th>
+                      <th>Lunes</th>
+                      <th>Martes</th>
+                      <th>Miércoles</th>
+                      <th>Jueves</th>
+                      <th>Viernes</th>
+                      <th></th>
+                      <!-- Sábado eliminado -->
+                    </tr>
+                  </thead>
+                  <tbody id="horarioBody">
+                    <tr><td colspan="7" class="text-muted">Cargando horario...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="card shadow-sm card-hover">
+            <div class="card-body">
+              <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2">
+                <div>
+                  <h3 class="h4 fw-bold mb-1">Rendimiento académico</h3>
+                  <div class="text-muted">Resumen por materias y promedio (demo)</div>
+                </div>
+                <span id="rendPromChip" class="badge text-bg-success rounded-pill px-3 py-2">—</span>
+              </div>
+
+              <div class="table-responsive mt-4">
+                <table class="table table-sm table-bordered align-middle mb-0">
+                  <thead class="table-light">
+                    <tr>
+                      <th>Materia</th>
+                      <th>Parcial 1</th>
+                      <th>Parcial 2</th>
+                      <th>Parcial 3</th>
+                      <th>Promedio</th>
+                    </tr>
+                  </thead>
+                  <tbody id="rendTableBody">
+                    <tr><td colspan="5" class="text-muted">Cargando rendimiento...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="alert alert-secondary mt-3 mb-0" role="alert">
+                En esta maqueta, las calificaciones se toman de `localStorage` si existen; si no, se muestra un ejemplo.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer py-4">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-2">
+      <div>
+        <div class="fw-bold">CBTa 159</div>
+        <div class="small">Centro de Bachillerato Tecnológico Agropecuario</div>
+      </div>
+      <div class="small">© <span id="y"></span> Todos los derechos reservados.</div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    // ---- localStorage (Demo) ----
+    const CBTa_KEYS = {
+      alumnos: 'cbta159_alumnos',
+      publicaciones: 'cbta159_publicaciones',
+      login: 'cbta159_login',
+      calificaciones: 'cbta159_calificaciones'
+    };
+
+    function normalizaCurp(curp){
+      return String(curp || '').trim().toUpperCase();
+    }
+
+    function setLogin(curp){
+      localStorage.setItem(CBTa_KEYS.login, JSON.stringify({curp: normalizaCurp(curp), ts: Date.now()}));
+    }
+
+    function getLoginCurp(){
+      try{
+        const x = JSON.parse(localStorage.getItem(CBTa_KEYS.login) || '{}');
+        return normalizaCurp(x.curp);
+      }catch{
+        return '';
+      }
+    }
+
+    function cargarAlumnos(){
+      try { return JSON.parse(localStorage.getItem(CBTa_KEYS.alumnos) || '[]'); } catch { return []; }
+    }
+
+    function buscarAlumnoPorCurp(curp){
+      const c = normalizaCurp(curp);
+      return cargarAlumnos().find(a => normalizaCurp(a.curp) === c) || null;
+    }
+
+    function cargarCalifs(){
+      try { return JSON.parse(localStorage.getItem(CBTa_KEYS.calificaciones) || '{}'); } catch { return {}; }
+    }
+
+    function keyCalifs(curp, semestre, grupo){
+      return `${normalizaCurp(curp)}::${semestre}::${grupo}`;
+    }
+
+    // ---- Validación de acceso ----
+    function ensureLogin(){
+      const curp = getLoginCurp();
+      if(!curp){
+        window.location.href = 'index.html';
+        return null;
+      }
+      const alumno = buscarAlumnoPorCurp(curp);
+      if(!alumno){
+        window.location.href = 'index.html';
+        return null;
+      }
+      return alumno;
+    }
+
+    // ---- Perfil ----
+    function getGradoPorSemestre(semestre){
+      // Semestre -> Grado (regla simple)
+      // 1-2 => 1° , 3-4 => 2° , 5-6 => 3°
+      const s = Number(String(semestre || '').replace(/\D/g,''));
+      if(!s) return '—';
+      if(s <= 2) return '1°';
+      if(s <= 4) return '2°';
+      return '3°';
+    }
+
+    function renderPerfil(alumno){
+      const semestre = alumno.semestre || alumno.semestreActual || '';
+      const nombre = alumno.nombreCompleto || '—';
+      const carrera = alumno.carrera || '—';
+
+      document.getElementById('profileNombre').textContent = nombre;
+      document.getElementById('profileCurp').textContent = normalizaCurp(alumno.curp);
+      document.getElementById('profileCarrera').textContent = carrera;
+
+      const semChip = document.getElementById('profileSemChip');
+      semChip.textContent = semestre ? String(semestre) : 'Sin semestre';
+
+      document.getElementById('profileGrado').textContent = getGradoPorSemestre(semestre);
+
+      // Foto
+      const img = document.getElementById('profileImg');
+      const foto = alumno.fotoPerfilDataUrl || '';
+      img.src = foto || 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`
+        <svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'>
+          <rect width='100%' height='100%' fill='#f3f4f6'/>
+          <circle cx='150' cy='130' r='70' fill='#e5e7eb'/>
+          <text x='150' y='140' text-anchor='middle' font-family='Arial' font-size='26' fill='#6b7280'>CBTa</text>
+        </svg>`);
+    }
+
+    function saveAlumno(alumno){
+      const lista = cargarAlumnos();
+      const idx = lista.findIndex(a => normalizaCurp(a.curp) === normalizaCurp(alumno.curp));
+      if(idx >= 0) lista[idx] = alumno;
+      else lista.push(alumno);
+      localStorage.setItem(CBTa_KEYS.alumnos, JSON.stringify(lista));
+    }
+
+    window.cbtaSaveFoto = function cbtaSaveFoto(){
+      const fileInput = document.getElementById('profileFotoFile');
+      const file = fileInput && fileInput.files && fileInput.files[0];
+      if(!file){
+        alert('Selecciona una imagen.');
+        return;
+      }
+      if(!file.type.startsWith('image/')){
+        alert('El archivo no es una imagen.');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const alumno = window.__ALUMNO__;
+        if(!alumno) return;
+        alumno.fotoPerfilDataUrl = String(reader.result || '');
+        saveAlumno(alumno);
+        renderPerfil(alumno);
+        alert('Foto guardada.');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    window.cbtaResetFoto = function cbtaResetFoto(){
+      const alumno = window.__ALUMNO__;
+      if(!alumno) return;
+      alumno.fotoPerfilDataUrl = '';
+      saveAlumno(alumno);
+      renderPerfil(alumno);
+      alert('Foto eliminada.');
+    }
+
+    window.cbtaReinscripcion = function cbtaReinscripcion(){
+      const alumno = window.__ALUMNO__;
+      if(!alumno) return;
+      // Lleva a reinscripción (otra página). Se guarda la CURP para precargar.
+      localStorage.setItem('cbta159_reinscripcion_curp', normalizaCurp(alumno.curp));
+      window.location.href = 'reinscripcion-alumnos.html';
+    }
+
+    // ---- Zoom de foto del alumno ----
+    function cbtaOpenZoomImg(src){
+      const overlay = document.getElementById('imgZoomOverlay');
+      const target = document.getElementById('imgZoomTarget');
+      if(!overlay || !target) return;
+      if(!src) return;
+      target.src = src;
+      overlay.classList.add('is-open');
+      overlay.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function cbtaCloseZoomImg(){
+      const overlay = document.getElementById('imgZoomOverlay');
+      const target = document.getElementById('imgZoomTarget');
+      if(!overlay || !target) return;
+      overlay.classList.remove('is-open');
+      overlay.setAttribute('aria-hidden', 'true');
+      target.src = '';
+      document.body.style.overflow = '';
+    }
+
+    window.cbtaCloseZoomImg = cbtaCloseZoomImg;
+
+    (function(){
+      const img = document.getElementById('profileImg');
+      const overlay = document.getElementById('imgZoomOverlay');
+      if(!img || !overlay) return;
+
+      img.addEventListener('click', ()=>{
+        const src = img.getAttribute('src') || '';
+        cbtaOpenZoomImg(src);
+      });
+
+      overlay.addEventListener('click', (e)=>{
+        if(e.target && e.target.id === 'imgZoomOverlay') cbtaCloseZoomImg();
+      });
+
+      document.addEventListener('keydown', (e)=>{
+        if(e.key === 'Escape') cbtaCloseZoomImg();
+      });
+    })();
+
+
+
+
+    window.cbtaLogout = function cbtaLogout(){
+      localStorage.removeItem(CBTa_KEYS.login);
+      window.location.href = 'index.html';
+    }
+
+    // ---- Horario (8:00-16:00, clases 50 min, recreo 10:30) ----
+    function generarSlots(){
+      // Slots por fila, recreo ocupa 10:30 exacto.
+      // Bloques:
+      // 08:00-08:50
+      // 08:50-09:40
+      // 09:40-10:30
+      // 10:30-11:20 (después recreo)
+      // 11:00-11:50
+      // 11:50-12:40
+      // 12:40-13:30
+      // 13:30-14:20
+      // 14:20-15:10
+      // 15:10-16:00 (se recorta a 16:00 en UI)
+      const start = 8*60;
+      const end = 16*60;
+      const block = 50;
+      const slots = [];
+      let t = start;
+      while(t < end){
+        const t2 = Math.min(t + block, end);
+        slots.push({from:t, to:t2});
+        t = t + block;
+        if(t === 10*60 + 30){
+          // insert recreo row at 10:30 by marking a special row
+          // (en UI lo representaremos en ese punto, pero aquí solo creamos el flag)
+        }
+      }
+      return slots;
+    }
+
+    function minToHHMM(m){
+      const hh = Math.floor(m/60);
+      const mm = m%60;
+      return `${String(hh).padStart(2,'0')}:${String(mm).padStart(2,'0')}`;
+    }
+
+    function semToIndex(sem){
+      // sem puede venir como "Semestre 3" o "3".
+      const s = Number(String(sem||'').replace(/\D/g,''));
+      return s ? s : 1;
+    }
+
+    function carreraIndex(carrera){
+      const map = {
+        'Tecnico en Agropecuario': 0,
+        'Tecnico en Ofimatica': 1,
+        'Tecnico en Administracion de Empresas': 2
+      };
+      return map[carrera] ?? 0;
+    }
+
+    function materiasPara(alumno){
+      const s = semToIndex(alumno.semestre || alumno.semestreActual || '1');
+      const ci = carreraIndex(alumno.carrera);
+      // Materias base por carrera; variamos por semestre con un desplazamiento.
+      const base = {
+        0: ['Agroecología', 'Producción Pecuaria', 'Administración Agro', 'Matemáticas Aplicadas', 'Inglés Técnico', 'Laboratorio'],
+        1: ['Gestión Documental', 'Ofimática', 'Programación Básica', 'Administración', 'Inglés Técnico', 'Laboratorio'],
+        2: ['Administración de Empresas', 'Contabilidad', 'Gestión de Proyectos', 'Economía', 'Inglés Técnico', 'Laboratorio']
+      };
+      const arr = base[ci] || base[0];
+      const shift = (s - 1) % arr.length;
+      return arr.slice(shift).concat(arr.slice(0, shift));
+    }
+
+    function buildHorario(alumno){
+      const slots = generarSlots();
+      const days = ['Lunes','Martes','Miércoles','Jueves','Viernes'];
+      const dayCount = days.length;
+
+      const mats = materiasPara(alumno);
+      const s = semToIndex(alumno.semestre || alumno.semestreActual || '1');
+      const ci = carreraIndex(alumno.carrera);
+
+      // Creamos un horario determinístico usando s/ci para repartir materias.
+      const table = {};
+      days.forEach(d=>table[d]=[]);
+
+      // Insertar recreo como fila separada dentro del arreglo de slots
+      // Para que exista un "bloque" que diga recreo exactamente a 10:30, tomamos el slot cuyo from==10:00? no.
+      // Usamos regla: si el from es 10:30 (minutos) en un ciclo, lo marcamos como recreo.
+      // Con nuestros bloques 50 min, el cambio exacto 10:30 no coincide con to/from siempre.
+      // Solución: generamos filas por hitos: clases antes y después de recreo.
+      // Implementación: construiremos filas manuales.
+
+      const rows = [
+        {from:8*60,to:8*60+50,type:'clase'},
+        {from:8*60+50,to:9*60+40,type:'clase'},
+        {from:9*60+40,to:10*60+30,type:'clase'},
+        {from:10*60+30,to:11*60,type:'receso'}, // recreo 10:30 a 11:00 (30 min)
+
+        {from:11*60,to:11*60+50,type:'clase'}, // 11:00-11:50
+        {from:11*60+50,to:12*60+40,type:'clase'}, // 11:50-12:40
+        {from:12*60+40,to:13*60+30,type:'clase'}, // 12:40-13:30
+        {from:13*60+30,to:14*60+20,type:'clase'}, // 13:30-14:20
+        {from:14*60+20,to:15*60+10,type:'clase'}, // 14:20-15:10
+        {from:15*60+10,to:16*60,type:'clase'} // 15:10-16:00
+      ];
+
+      // Distribución: para recreo no hay materia.
+      rows.forEach((r, iRow)=>{
+        days.forEach((d, iDay)=>{
+          if(r.type === 'receso'){
+            table[d].push({label:'RECREO / DESCANSO', sub:''});
+          } else {
+            const idx = (iRow*2 + iDay + ci*3 + s) % mats.length;
+            const mat = mats[idx];
+            table[d].push({label: mat, sub: `${mat.split(' ')[0]} · ${ci===0?'Agro':ci===1?'Ofi':'Admin'}`});
+          }
+        })
+      });
+
+      return {days, rows, table};
+    }
+
+function renderHorario(alumno){
+      const info = document.getElementById('horarioInfo');
+      const sem = alumno.semestre || alumno.semestreActual || '—';
+      info.textContent = `${alumno.carrera || '—'} · ${sem}`;
+
+      const body = document.getElementById('horarioBody');
+      const {days, rows, table} = buildHorario(alumno);
+
+      body.innerHTML = '';
+
+      rows.forEach((r, iRow)=>{
+        const tr = document.createElement('tr');
+
+        const th = document.createElement('th');
+        th.className = 'text-nowrap';
+        th.textContent = (r.type==='receso')
+          ? '10:30 (Recreo / descanso)'
+          : `${minToHHMM(r.from)}-${minToHHMM(r.to)}`;
+        tr.appendChild(th);
+
+        days.forEach((d)=>{
+          const td = document.createElement('td');
+          const cell = table[d][iRow];
+
+          if(r.type==='receso'){
+            td.innerHTML = `<span class="break-chip px-2 py-1 rounded-2 d-inline-block w-100">${escapeHtml(cell.label)}</span>`;
+          } else {
+            td.innerHTML = `
+              <div class="fw-semibold">${escapeHtml(cell.label)}</div>
+              <div class="text-muted small">${escapeHtml(cell.sub || '')}</div>
+            `;
+          }
+          tr.appendChild(td);
+        });
+
+        body.appendChild(tr);
+      });
+    }
+
+    function escapeHtml(str){
+      return String(str ?? '')
+        .replaceAll('&','&amp;')
+        .replaceAll('<','<')
+        .replaceAll('>','>')
+        .replaceAll('"','"')
+        .replaceAll("'",'&#039;');
+    }
+
+
+    // ---- Rendimiento académico (demo) ----
+    function renderRendimiento(alumno){
+      const body = document.getElementById('rendTableBody');
+      const semestre = String(alumno.semestre || alumno.semestreActual || 'Semestre 3');
+      // grupo/periodo: usar un valor fijo del demo.
+      const grupoPeriodo = 'Parcial 1';
+
+      const mapa = cargarCalifs();
+      const dataKey = keyCalifs(alumno.curp, semestre, grupoPeriodo);
+      const data = mapa[dataKey];
+
+      // Materias: inferimos por carrera
+      let mats;
+      if(String(alumno.carrera).includes('Agro')){
+        mats = ['Agroecología','Matemáticas','Producción Pecuaria','Laboratorio'];
+      } else if(String(alumno.carrera).includes('Ofimatica')){
+        mats = ['Gestión Documental','Ofimática','Programación Básica','Laboratorio'];
+      } else {
+        mats = ['Administración de Empresas','Contabilidad','Gestión de Proyectos','Economía'];
+      }
+
+      const rows = mats.map((m)=>{
+        const fallback = {
+          p1: Math.max(6, (m.length + semestre.length) % 10) / 1,
+          p2: Math.max(6, (m.length + 3) % 10) / 1,
+          p3: Math.max(6, (m.length + 7) % 10) / 1
+        };
+
+        let p1 = '' , p2 = '' , p3 = '';
+        if(data && data.materias && data.materias[m]){
+          p1 = data.materias[m].p1 ?? '';
+          p2 = data.materias[m].p2 ?? '';
+          p3 = data.materias[m].p3 ?? '';
+        } else {
+          p1 = fallback.p1;
+          p2 = fallback.p2;
+          p3 = fallback.p3;
+        }
+
+        const nums = [p1,p2,p3].map(x=>Number(x)).filter(x=>!Number.isNaN(x));
+        const prom = nums.length ? (nums.reduce((a,b)=>a+b,0)/nums.length) : '';
+
+        const badgeProm = (prom!=='' && prom>=8) ? 'text-bg-success' : (prom!=='' && prom>=7) ? 'text-bg-warning' : 'text-bg-danger';
+
+        return {
+          m,
+          p1, p2, p3,
+          prom: prom!=='' ? prom.toFixed(1) : '',
+          badgeProm
+        };
+      });
+
+      const globalPromNums = rows.map(r=>Number(r.prom)).filter(x=>!Number.isNaN(x));
+      const globalProm = globalPromNums.length ? (globalPromNums.reduce((a,b)=>a+b,0)/globalPromNums.length) : null;
+      const promChip = document.getElementById('rendPromChip');
+      if(globalProm===null){
+        promChip.textContent = '—';
+      } else {
+        promChip.textContent = `Promedio: ${globalProm.toFixed(1)}`;
+      }
+
+      body.innerHTML = rows.map(r=>{
+        const badge = (n)=>{
+          const x = Number(n);
+          if(Number.isNaN(x)) return '';
+          const cls = x>=8 ? 'text-bg-success' : x>=7 ? 'text-bg-warning' : 'text-bg-danger';
+          return `<span class="badge ${cls} rounded-pill">${x}</span>`;
+        };
+        return `
+          <tr>
+            <td class="fw-semibold">${r.m}</td>
+            <td>${badge(r.p1)}</td>
+            <td>${badge(r.p2)}</td>
+            <td>${badge(r.p3)}</td>
+            <td>${r.prom!=='' ? `<span class="badge ${r.badgeProm} rounded-pill">${r.prom}</span>` : ''}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    (function init(){
+      const alumno = ensureLogin();
+      if(!alumno) return;
+
+      window.__ALUMNO__ = alumno;
+      renderPerfil(alumno);
+      renderHorario(alumno);
+      renderRendimiento(alumno);
+
+      // Fade-in al hacer scroll
+      const els=document.querySelectorAll('.fade-in-up');
+      if(els.length){
+        const obs=new IntersectionObserver((entries)=>{
+          entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('is-visible'); });
+        },{threshold:0.15});
+        els.forEach(el=>obs.observe(el));
+      }
+    })();
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>
+

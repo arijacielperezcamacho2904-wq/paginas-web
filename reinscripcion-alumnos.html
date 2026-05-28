@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CBTa 159 - Reinscripción</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <style>
+    :root{--cbtn-green:#2f6b3f;--cbtn-green-2:#1f4f2b;}
+    .hero{background:linear-gradient(90deg,var(--cbtn-green-2),var(--cbtn-green));}
+    .footer{background:#0b1220;color:rgba(255,255,255,.82)}
+    .fade-in-up{opacity:0;transform:translateY(14px);transition:opacity .6s ease, transform .6s ease;}
+    .fade-in-up.is-visible{opacity:1;transform:translateY(0);} 
+    .card-hover{transition:transform .25s ease, box-shadow .25s ease;}
+    .card-hover:hover{transform:translateY(-4px);box-shadow:0 .5rem 1rem rgba(0,0,0,.08)!important;}
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark" style="background:linear-gradient(90deg,var(--cbtn-green-2),var(--cbtn-green))">
+    <div class="container-fluid">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <span class="logo-chip rounded-5 px-3 py-1 text-white fw-bold">CBTa 159</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="alumnos.html">Alumnos</a></li>
+
+          <li class="nav-item"><a class="nav-link" href="calificaciones.html">Calificaciones</a></li>
+          <li class="nav-item"><a class="nav-link" href="deportes.html">Deportes</a></li>
+
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero py-5">
+    <div class="container">
+      <h1 class="display-6 fw-bold text-white">Reinscripción</h1>
+      <p class="text-white-50 mb-0">Reinscribe tu matrícula usando tu CURP (demo localStorage).</p>
+    </div>
+  </header>
+
+  <main class="py-5">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-7">
+          <div class="card shadow-sm card-hover fade-in-up">
+            <div class="card-body">
+              <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-2">
+                <h2 class="h4 fw-bold mb-0">Datos de reinscripción</h2>
+                <span class="badge text-bg-success rounded-pill">Alumno</span>
+              </div>
+
+              <p class="text-muted mt-2 mb-4" id="reinsHelp">Cargando datos...</p>
+
+              <form class="row g-3" onsubmit="event.preventDefault(); cbtaAlumnoReinscribir();">
+                <div class="col-md-6">
+                  <label class="form-label">Nombre completo</label>
+                  <input id="reNombre" class="form-control" required disabled />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">CURP (18)</label>
+                  <input id="reCurp" class="form-control" maxlength="18" required disabled />
+                </div>
+
+                <div class="col-12">
+                  <label class="form-label">Semestre a reinscribir</label>
+                  <select id="reSemestre" class="form-select" required disabled>
+                    <option value="">Selecciona</option>
+                  </select>
+                </div>
+
+                <div class="col-12" id="wrapReCarrera">
+                  <label class="form-label">Carrera</label>
+                  <select id="reCarrera" class="form-select" required disabled>
+                    <option value="">Selecciona una carrera</option>
+                    <option value="Tecnico en Agropecuario">Tecnico en Agropecuario</option>
+                    <option value="Tecnico en Ofimatica">Tecnico en Ofimatica</option>
+                    <option value="Tecnico en Administracion de Empresas">Tecnico en Administracion de Empresas</option>
+                  </select>
+                </div>
+
+                <div class="col-12">
+                  <button class="btn btn-success w-100" id="btnReins" type="submit">Reinscribirme</button>
+                  <div id="reinsMsg" class="text-muted small mt-2"></div>
+                </div>
+              </form>
+
+              <div class="mt-3">
+                <a class="btn btn-outline-success w-100" href="alumnos.html">Volver al panel del alumno</a>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer py-4">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-2">
+      <div>
+        <div class="fw-bold">CBTa 159</div>
+        <div class="small">Centro de Bachillerato Tecnológico Agropecuario</div>
+      </div>
+      <div class="small">© <span id="y"></span> Todos los derechos reservados.</div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    (function(){
+      const els=document.querySelectorAll('.fade-in-up');
+      if(!els.length) return;
+      const obs=new IntersectionObserver((entries)=>{
+        entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('is-visible'); });
+      },{threshold:0.15});
+      els.forEach(el=>obs.observe(el));
+    })();
+
+    const CBTa_KEYS = {
+      alumnos: 'cbta159_alumnos',
+      login: 'cbta159_login'
+    };
+
+    function normalizaCurp(curp){
+      return String(curp || '').trim().toUpperCase();
+    }
+
+    function cargarAlumnos(){
+      try { return JSON.parse(localStorage.getItem(CBTa_KEYS.alumnos) || '[]'); } catch { return []; }
+    }
+
+    function buscarAlumnoPorCurp(curp){
+      const c = normalizaCurp(curp);
+      return cargarAlumnos().find(a => normalizaCurp(a.curp) === c) || null;
+    }
+
+    function guardarAlumnos(lista){
+      localStorage.setItem(CBTa_KEYS.alumnos, JSON.stringify(lista));
+    }
+
+    function setLogin(curp){
+      localStorage.setItem(CBTa_KEYS.login, JSON.stringify({curp: normalizaCurp(curp), ts: Date.now()}));
+    }
+
+    function siguienteSemestre(semActual){
+      const s = Number(String(semActual||'').replace(/\D/g,''));
+      if(s === 1) return '3';
+      if(s === 3) return '5';
+      if(s === 5) return '5';
+      return '3';
+    }
+
+    function loadReinscripcion(){
+      const curpReins = localStorage.getItem('cbta159_reinscripcion_curp');
+      const help = document.getElementById('reinsHelp');
+      const reSem = document.getElementById('reSemestre');
+      const reCurp = document.getElementById('reCurp');
+      const reNombre = document.getElementById('reNombre');
+      const reCarrera = document.getElementById('reCarrera');
+      const wrapCarrera = document.getElementById('wrapReCarrera');
+
+      if(!curpReins){
+        help.textContent = 'No se encontró una CURP de reinscripción. Vuelve a iniciar desde el panel del alumno.';
+        return;
+      }
+
+      const alumno = buscarAlumnoPorCurp(curpReins);
+      if(!alumno){
+        help.textContent = 'No existe el alumno para esa CURP. Regístrate de nuevo.';
+        return;
+      }
+
+      reNombre.value = alumno.nombreCompleto || '';
+      reCurp.value = alumno.curp || '';
+
+      const semActual = String(alumno.semestre || alumno.semestreActual || '1');
+      const next = siguienteSemestre(semActual);
+      reSem.value = next;
+      // Semestre deshabilitado, según tu regla no cambiasremos manualmente.
+
+      if(next === '1'){
+        wrapCarrera.style.display = 'none';
+      } else {
+        wrapCarrera.style.display = 'block';
+        reCarrera.value = alumno.carrera || '';
+      }
+
+      help.innerHTML = `Alumno encontrado. Tu siguiente semestre es <strong>${next}</strong>.`;
+      return alumno;
+    }
+
+    let __ALUMNO_REINS__ = null;
+    __ALUMNO_REINS__ = loadReinscripcion();
+
+    window.cbtaAlumnoReinscribir = function cbtaAlumnoReinscribir(){
+      const msg = document.getElementById('reinsMsg');
+      if(!__ALUMNO_REINS__){
+        alert('No se cargó el alumno para reinscripción.');
+        return;
+      }
+
+      const curp = normalizaCurp(__ALUMNO_REINS__.curp);
+      const lista = cargarAlumnos();
+
+      // Update en lugar de push para evitar duplicados.
+      const idx = lista.findIndex(a => normalizaCurp(a.curp) === curp);
+      const semActual = String(__ALUMNO_REINS__.semestre || __ALUMNO_REINS__.semestreActual || '1');
+      const next = siguienteSemestre(semActual);
+
+      const nuevo = {
+        ...__ALUMNO_REINS__,
+        semestre: next,
+        tipoIngreso: 'reinscripción'
+      };
+      if(next === '1') nuevo.carrera = '';
+
+      if(idx >= 0) lista[idx] = nuevo;
+      else lista.push(nuevo);
+
+      guardarAlumnos(lista);
+      setLogin(curp);
+
+      if(msg) msg.textContent = 'Reinscripción guardada.';
+      setTimeout(()=>{
+        window.location.href = 'alumnos.html';
+      }, 650);
+    }
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>
+

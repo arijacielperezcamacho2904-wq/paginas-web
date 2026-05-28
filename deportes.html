@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CBTa 159 - Deportes</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <style>
+    :root{--cbtn-green:#2f6b3f;--cbtn-green-2:#1f4f2b;--cbtn-yellow:#f2c94c;}
+    .hero{background:linear-gradient(90deg,var(--cbtn-green-2),var(--cbtn-green));}
+    .footer{background:#0b1220;color:rgba(255,255,255,.82)}
+
+    .card-hover{transition:transform .25s ease, box-shadow .25s ease;}
+    .card-hover:hover{transform:translateY(-4px);box-shadow:0 .5rem 1rem rgba(0,0,0,.08)!important;}
+
+    .fade-in-up{opacity:0;transform:translateY(14px);transition:opacity .6s ease, transform .6s ease;}
+    .fade-in-up.is-visible{opacity:1;transform:translateY(0);} 
+
+    .nav-pill{cursor:pointer; border:1px solid rgba(0,0,0,.08);}
+    .nav-pill.active{border-color:rgba(47,107,63,.55); box-shadow:0 0 0 4px rgba(47,107,63,.12);}
+
+    .capitan-avatar{
+      width:56px;height:56px;border-radius:16px;
+      background:linear-gradient(180deg, rgba(47,107,63,.22), rgba(47,107,63,.06));
+      display:flex;align-items:center;justify-content:center;
+      border:1px solid rgba(47,107,63,.25);
+      font-weight:900;color:var(--cbtn-green-2);
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark" style="background:linear-gradient(90deg,var(--cbtn-green-2),var(--cbtn-green))">
+    <div class="container-fluid">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <span class="logo-chip rounded-5 px-3 py-1 text-white fw-bold">CBTa 159</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="alumnos.html">Alumnos</a></li>
+          <li class="nav-item"><a class="nav-link" href="calificaciones.html">Calificaciones</a></li>
+          <li class="nav-item"><a class="nav-link" href="carreras-tecnicas.html">Carreras Técnicas</a></li>
+          <li class="nav-item"><a class="nav-link active" href="deportes.html" aria-current="page">Deportes</a></li>
+          <li class="nav-item"><a class="nav-link" href="eventos.html">Eventos Importantes</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero py-5">
+    <div class="container">
+      <h1 class="display-6 fw-bold text-white fade-in-up" style="text-shadow:0 10px 30px rgba(0,0,0,.25);">Disciplinas y Deportes</h1>
+      <p class="text-white-50 mb-0 fade-in-up" style="transition-delay:.08s;">Integrate a la familia gorilas del cbta 159 y desarrolla una disiplina.</p>
+    </div>
+  </header>
+
+
+  <main class="py-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="card shadow-sm card-hover fade-in-up">
+            <div class="card-body">
+              <h2 class="h4 fw-bold mb-3">Selecciona tu deporte</h2>
+              <div class="d-grid gap-2" id="deporteNav"></div>
+
+              <hr class="my-4" />
+
+              <div class="small text-muted">
+                <strong>Nota:</strong> Esta es una maqueta (los botones solo muestran/filtran contenido en la página).
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-8">
+          <div class="card shadow-sm fade-in-up">
+            <div class="card-body">
+              <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2">
+                <div>
+                  <h2 class="h4 fw-bold mb-1" id="tituloDeporte">Deporte</h2>
+                  <div class="text-muted" id="subtituloDeporte">---</div>
+                </div>
+                <span class="badge text-bg-success rounded-pill" id="badgeCategoria">---</span>
+              </div>
+
+              <div class="mt-4">
+                <div id="carouselDeporte" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3500">
+                  <div class="carousel-indicators" id="carouselIndicators"></div>
+                  <div class="carousel-inner" id="carouselSlides"></div>
+                  <button class="carousel-control-prev" type="button" data-bs-target="#carouselDeporte" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Anterior</span>
+                  </button>
+                  <button class="carousel-control-next" type="button" data-bs-target="#carouselDeporte" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Siguiente</span>
+                  </button>
+                </div>
+              </div>
+
+              <section class="mt-5">
+                <h3 class="h5 fw-bold">Logros</h3>
+                <div class="row g-3 mt-1" id="logrosContainer">
+                  <!-- rellenado por JS -->
+                </div>
+              </section>
+
+              <section class="mt-5">
+                <div class="row g-4">
+                  <div class="col-12">
+                    <h3 class="h5 fw-bold mb-3">Capitán/Encargado del equipo</h3>
+                    <div class="text-muted small" id="subtituloRolCapitanEncargado">Fútbol/Basquet: capitanes · Demás: encargados</div>
+                  </div>
+
+
+                  <div class="col-lg-6">
+                    <div class="p-3 rounded-4 border bg-light h-100">
+                      <div class="d-flex align-items-start gap-3">
+                        <div class="capitan-avatar" id="capitanVInicial">C</div>
+                        <div>
+                          <h4 class="h6 fw-bold mb-1" id="etiquetaRolV">Capitán (Varonil)</h4>
+
+                          <div class="text-muted" id="capitanVNombre">Nombre</div>
+                        </div>
+
+                      </div>
+
+                      <div class="row g-3 mt-2">
+                        <div class="col-md-6">
+                          <div class="p-3 rounded-4 border bg-white">
+                            <div class="fw-bold">Teléfono</div>
+                            <div class="text-muted" id="capitanVTelefono">+52 ...</div>
+                          </div>
+                        </div>
+                        <div class="col-md-6">
+                          <div class="p-3 rounded-4 border bg-white">
+                            <div class="fw-bold">Correo</div>
+                            <div class="text-muted" id="capitanVCorreo">correo@...</div>
+                          </div>
+                        </div>
+                        <div class="col-12">
+                          <div class="p-3 rounded-4 border bg-white">
+                            <div class="fw-bold">Requisitos para inscribirte</div>
+                            <ul class="mb-0 text-muted" id="capitanVRequisitos"></ul>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-lg-6">
+                    <div class="p-3 rounded-4 border bg-light h-100">
+      <div class="d-flex align-items-start gap-3">
+                        <div class="capitan-avatar" id="capitanaFInicial">C</div>
+                        <div>
+                          <h4 class="h6 fw-bold mb-1" id="etiquetaRolF">Capitana (Femenil)</h4>
+
+                          <div class="text-muted" id="capitanaFNombre">Nombre</div>
+
+                        </div>
+                      </div>
+
+                      <div class="row g-3 mt-2">
+
+                        <div class="col-md-6">
+                          <div class="p-3 rounded-4 border bg-white">
+                            <div class="fw-bold">Teléfono</div>
+                            <div class="text-muted" id="capitanaFTelefono">+52 ...</div>
+                          </div>
+                        </div>
+                        <div class="col-md-6">
+                          <div class="p-3 rounded-4 border bg-white">
+                            <div class="fw-bold">Correo</div>
+                            <div class="text-muted" id="capitanaFCorreo">correo@...</div>
+                          </div>
+                        </div>
+                        <div class="col-12">
+                          <div class="p-3 rounded-4 border bg-white">
+                            <div class="fw-bold">Requisitos para inscribirte</div>
+                            <ul class="mb-0 text-muted" id="capitanaFRequisitos"></ul>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </section>
+
+
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer py-4">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-2">
+      <div>
+        <div class="fw-bold">CBTa 159</div>
+        <div class="small">Centro de Bachillerato Tecnológico Agropecuario</div>
+      </div>
+      <div class="small">© <span id="y"></span> Todos los derechos reservados.</div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    (function(){
+      const els=document.querySelectorAll('.fade-in-up');
+      if(!els.length) return;
+      const obs=new IntersectionObserver((entries)=>{
+        entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('is-visible'); });
+      },{threshold:0.15});
+      els.forEach(el=>obs.observe(el));
+    })();
+
+    const DEPORTES = [
+      {
+        id: 'futbol',
+        titulo: 'Fútbol',
+        subtitulo: 'Competencia, disciplina y trabajo en equipo',
+        categoria: 'Equipo representativo',
+        imagenes: [
+          'imagenes/Gemini_Generated_Image_egd3i7egd3i7egd3.png',
+          'imagenes/Gemini_Generated_Image_5nlh4x5nlh4x5nlh.png',
+          'imagenes/Gemini_Generated_Image_vkraevkraevkraev.png'
+        ],
+        logros: [
+          { t: 'Nacionales', d: 'Hemos llegado a las nacionales y nos mantenemos en preparación constante.' },
+          { t: 'Representación', d: 'Representamos al estado de San Luis Potosí, México en eventos regionales.' },
+          { t: 'Formación', d: 'Desarrollo de habilidades técnicas y tácticas desde CBTa 159.' }
+        ],
+        capitanVaronil: {
+          nombre: 'Capitán de Fútbol',
+
+          telefono: '+52 444 000 0000',
+          correo: 'capitan.futbol.varonil@cbta159.edu.mx',
+          requisitos: [
+            'Ser alumno(a) del CBTa 159',
+            'Disponibilidad para prácticas y partidos',
+            'Contar con autorización (si aplica)'
+          ]
+        },
+        capitanaFemenil: {
+          nombre: 'Capitana de Fútbol',
+
+          telefono: '+52 444 000 0001',
+          correo: 'capitana.futbol.femenil@cbta159.edu.mx',
+          requisitos: [
+            'Ser alumno(a) del CBTa 159',
+            'Disponibilidad para prácticas y partidos',
+            'Contar con autorización (si aplica)'
+          ]
+        }
+      },
+      {
+        id: 'basquetbol',
+        titulo: 'Baloncesto (Basquetbol)',
+
+        subtitulo: 'Ritmo, precisión y estrategia',
+        categoria: 'Selección deportiva',
+        imagenes: [
+          'imagenes/Gemini_Generated_Image_bd6wzybd6wzybd6w.png',
+          'imagenes/Gemini_Generated_Image_r04bnfr04bnfr04b.png',
+          'imagenes/Gemini_Generated_Image_h0jkylh0jkylh0jk.png'
+        ],
+        logros: [
+          { t: 'Nacionales', d: 'Participación y avance a etapas nacionales con alto rendimiento.' },
+          { t: 'Representación', d: 'Orgullosamente representamos a San Luis Potosí, México.' },
+          { t: 'Crecimiento', d: 'Entrenamiento integral: físico, táctico y mental.' }
+        ],
+        capitanVaronil: {
+          nombre: 'Capitán de Basquetbol',
+
+          telefono: '+52 444 111 1111',
+          correo: 'capitan.basquetbol.varonil@cbta159.edu.mx',
+          requisitos: [
+            'Registro en la disciplina seleccionada',
+            'Cumplir con sesiones de entrenamiento',
+            'Equipo de protección básico (si aplica)'
+          ]
+        },
+        capitanaFemenil: {
+          nombre: 'Capitana de Basquetbol',
+
+          telefono: '+52 444 111 1112',
+          correo: 'capitana.basquetbol.femenil@cbta159.edu.mx',
+          requisitos: [
+            'Registro en la disciplina seleccionada',
+            'Cumplir con sesiones de entrenamiento',
+            'Equipo de protección básico (si aplica)'
+          ]
+        }
+      },
+      {
+        id: 'atletismo',
+        titulo: 'Atletismo',
+        subtitulo: 'Mejora personal y constancia',
+        categoria: 'Entrenamiento individual y por equipo',
+        imagenes: [
+          'imagenes/Gemini_Generated_Image_sq2eqysq2eqysq2e.png',
+          'imagenes/Gemini_Generated_Image_ieahrnieahrnieah.png',
+          'imagenes/Gemini_Generated_Image_pl2fpgpl2fpgpl2f.png'
+        ],
+        logros: [
+          { t: 'Nacionales', d: 'Logro de marcas y clasificación para competencias nacionales.' },
+          { t: 'Representación', d: 'Representamos al estado de San Luis Potosí, México.' },
+          { t: 'Disciplina', d: 'Plan de preparación por etapas (velocidad, resistencia y técnica).' }
+        ],
+        capitanVaronil: {
+          nombre: 'Encargado de Atletismo',
+
+          telefono: '+52 444 222 2222',
+          correo: 'capitan.atletismo.varonil@cbta159.edu.mx',
+          requisitos: [
+            'Evaluación física básica',
+            'Asistir a entrenamientos programados',
+            'Compromiso con metas de temporada'
+          ]
+        },
+        capitanaFemenil: {
+          nombre: 'Capitana de Atletismo (Femenil Demo)',
+          telefono: '+52 444 222 2223',
+          correo: 'capitana.atletismo.femenil@cbta159.edu.mx',
+          requisitos: [
+            'Evaluación física básica',
+            'Asistir a entrenamientos programados',
+            'Compromiso con metas de temporada'
+          ]
+        }
+      },
+      {
+        id: 'voleibol',
+        titulo: 'Voleibol',
+        subtitulo: 'Reflejos, coordinación y trabajo colectivo',
+        categoria: 'Equipo de alto ritmo',
+        imagenes: [
+          'imagenes/Gemini_Generated_Image_k8bdcxk8bdcxk8bd.png',
+          'imagenes/Gemini_Generated_Image_ysem9qysem9qysem.png',
+          'imagenes/Gemini_Generated_Image_m1fib3m1fib3m1fi.png'
+        ],
+        logros: [
+          { t: 'Nacionales', d: 'Avance a etapas nacionales gracias a constancia y táctica.' },
+          { t: 'Representación', d: 'Representamos al estado de San Luis Potosí, México.' },
+          { t: 'Formación', d: 'Mejoras continuas: saque, recepción y defensa.' }
+        ],
+        capitanVaronil: {
+          nombre: 'Encargado de Voleibol',
+
+          telefono: '+52 444 333 3333',
+          correo: 'capitan.voleibol.varonil@cbta159.edu.mx',
+          requisitos: [
+            'Registro y asistencia a prácticas',
+            'Aportar material básico (si se requiere)',
+            'Participar en convocatorias'
+          ]
+        },
+        capitanaFemenil: {
+          nombre: 'Capitana de Voleibol (Femenil Demo)',
+          telefono: '+52 444 333 3334',
+          correo: 'capitana.voleibol.femenil@cbta159.edu.mx',
+          requisitos: [
+            'Registro y asistencia a prácticas',
+            'Aportar material básico (si se requiere)',
+            'Participar en convocatorias'
+          ]
+        }
+      },
+      {
+        id: 'beisbol',
+        titulo: 'Beisbol',
+        subtitulo: 'Agilidad, estrategia y juego en equipo',
+        categoria: 'Encargado(a)',
+
+        imagenes: [
+          'imagenes/Gemini_Generated_Image_6txlj6txlj6txlj6.png',
+        ],
+        logros: [
+          { t: 'Competencia', d: 'Participación en ligas escolares y torneos regionales.' },
+          { t: 'Formación', d: 'Entrenamiento en técnica de bateo, fildeo y lanzamientos.' },
+          { t: 'Trabajo en equipo', d: 'Estrategias de juego y comunicación en cada entrada.' }
+        ],
+        capitanVaronil: {
+          nombre: 'Encargado de Beisbol',
+
+
+          telefono: '+52 444 444 4444',
+          correo: 'capitan.beisbol.varonil@cbta159.edu.mx',
+          requisitos: [
+            'Ser alumno(a) del CBTa 159',
+            'Disponibilidad para prácticas y juegos',
+            'Compromiso con la disciplina y el equipo'
+          ]
+        }
+      },
+      {
+        id: 'banda-guerra',
+        titulo: 'Banda de Guerra',
+        subtitulo: 'Ritmo, disciplina y sincronía',
+        categoria: 'Encargado(a)',
+        imagenes: [
+
+          'imagenes/banner_1200x500.png',
+          'imagenes/Gemini_Generated_Image_r04bnfr04bnfr04b.png',
+          'imagenes/Gemini_Generated_Image_k8bdcxk8bdcxk8bd.png'
+        ],
+        logros: [
+          { t: 'Ceremonias', d: 'Participación en eventos cívicos y escolares.' },
+          { t: 'Sincronía', d: 'Mejoramos el ensamble y la ejecución coordinada.' },
+          { t: 'Disciplina', d: 'Formación constante en ritmo y presencia.' }
+        ],
+        capitanVaronil: {
+          nombre: 'Encargado de Banda de Guerra',
+
+          telefono: '+52 444 555 5551',
+          correo: 'capitan.banda.guerra@cbta159.edu.mx',
+          requisitos: [
+            'Asistir a ensayos programados',
+            'Apertura para aprender rutinas',
+            'Constancia y puntualidad'
+          ]
+        }
+      },
+      {
+        id: 'baile-contemporaneo',
+        titulo: 'Baile Contemporáneo',
+        subtitulo: 'Expresión corporal y creatividad',
+        categoria: 'Encargado(a)',
+        imagenes: [
+
+          'imagenes/Gemini_Generated_Image_bd6wzybd6wzybd6w.png',
+          'imagenes/Gemini_Generated_Image_sq2eqysq2eqysq2e.png',
+          'imagenes/Gemini_Generated_Image_ieahrnieahrnieah.png'
+        ],
+        logros: [
+          { t: 'Presentaciones', d: 'Participación en muestras culturales y eventos institucionales.' },
+          { t: 'Formación', d: 'Técnicas de movimiento y expresión.' },
+          { t: 'Creatividad', d: 'Construcción de coreografías con intención.' }
+        ],
+        capitanVaronil: {
+          nombre: 'Encargado de Baile Contemporáneo',
+
+          telefono: '+52 444 555 5552',
+          correo: 'capitan.baile.contemporaneo@cbta159.edu.mx',
+          requisitos: [
+            'Asistir a prácticas',
+            'Buena disposición para aprender coreografías',
+            'Ropa cómoda y compromiso'
+          ]
+        }
+      }
+    ];
+
+
+
+    let deporteActivo = DEPORTES[0];
+
+    const elNav = document.getElementById('deporteNav');
+    const elTitulo = document.getElementById('tituloDeporte');
+    const elSub = document.getElementById('subtituloDeporte');
+    const elBadge = document.getElementById('badgeCategoria');
+
+    const elIndicators = document.getElementById('carouselIndicators');
+    const elSlides = document.getElementById('carouselSlides');
+
+    const elLogros = document.getElementById('logrosContainer');
+
+    const elCapVInicial = document.getElementById('capitanVInicial');
+    const elCapVNombre = document.getElementById('capitanVNombre');
+    const elCapVTel = document.getElementById('capitanVTelefono');
+    const elCapVCorreo = document.getElementById('capitanVCorreo');
+    const elCapVReq = document.getElementById('capitanVRequisitos');
+
+    const elCapitFInicial = document.getElementById('capitanaFInicial');
+    const elCapitFNombre = document.getElementById('capitanaFNombre');
+    const elCapitFTel = document.getElementById('capitanaFTelefono');
+    const elCapitFCorreo = document.getElementById('capitanaFCorreo');
+    const elCapitFReq = document.getElementById('capitanaFRequisitos');
+
+
+
+
+
+    function iniciales(texto){
+      const t = (texto || '').trim();
+      if(!t) return 'C';
+      const partes = t.split(/\s+/).filter(Boolean);
+      const a = partes[0]?.[0] || 'C';
+      const b = partes[1]?.[0] || '';
+      return (a + b).toUpperCase();
+    }
+
+    function renderNav(){
+      elNav.innerHTML = '';
+      DEPORTES.forEach((d, idx)=>{
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn btn-light nav-pill text-start d-flex align-items-center justify-content-between gap-3 p-3';
+        btn.innerHTML = `
+          <span class="fw-bold">${d.titulo}</span>
+          <span class="badge text-bg-success rounded-pill">${idx+1}</span>
+        `;
+        if(d.id === deporteActivo.id) btn.classList.add('active');
+        btn.addEventListener('click', ()=> {
+          setDeporte(d);
+          // Solo cambia el deporte (no baja a inscripción)
+        });
+        elNav.appendChild(btn);
+      });
+    }
+
+    function renderCarousel(d){
+      elIndicators.innerHTML = '';
+      elSlides.innerHTML = '';
+
+      const imgs = d.imagenes || [];
+      const carouselEl = document.getElementById('carouselDeporte');
+
+      // Para Fútbol y Basquetbol: que rote con TODAS sus imágenes.
+      // Para los demás deportes: se mantiene como una sola imagen (sin rotación).
+      const rotar = (d.id === 'futbol' || d.id === 'basquetbol');
+      const imgsParaCarousel = rotar ? imgs : imgs.slice(0, 1);
+
+      if(!imgsParaCarousel.length){
+        return;
+      }
+
+      imgsParaCarousel.forEach((src, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.bsTarget = '#carouselDeporte';
+        btn.dataset.bsSlideTo = String(i);
+        btn.setAttribute('aria-label', `Slide ${i+1}`);
+        if(i === 0) btn.className = 'active';
+        elIndicators.appendChild(btn);
+
+        const slide = document.createElement('div');
+        slide.className = i === 0 ? 'carousel-item active' : 'carousel-item';
+        slide.innerHTML = `
+          <img src="${src}" class="d-block w-100" style="height:360px; object-fit:cover;" alt="${d.titulo}" />
+        `;
+        elSlides.appendChild(slide);
+      });
+
+      // Configurar/arrancar el carrusel.
+      const bsCarousel = bootstrap.Carousel.getOrCreateInstance(carouselEl, {
+        interval: rotar ? 3500 : false,
+        ride: false,
+        wrap: false
+      });
+
+      if(rotar){
+        bsCarousel.cycle();
+      } else {
+        bsCarousel.pause();
+      }
+    }
+
+
+
+    function renderLogros(d){
+      elLogros.innerHTML = '';
+      (d.logros || []).forEach(l=>{
+        const col = document.createElement('div');
+        col.className = 'col-md-4';
+        col.innerHTML = `
+          <div class="p-3 rounded-4 border bg-light h-100">
+            <div class="fw-bold">${l.t}</div>
+            <div class="text-muted mt-2">${l.d}</div>
+          </div>
+        `;
+        elLogros.appendChild(col);
+      });
+    }
+
+    function renderCapitanes(d){
+      const capV = d.capitanVaronil;
+      const capF = d.capitanaFemenil;
+
+      if(!capV){
+        elCapVInicial.textContent = '—';
+        elCapVNombre.textContent = 'Sin capitán';
+        elCapVTel.textContent = '—';
+        elCapVCorreo.textContent = '—';
+        elCapVReq.innerHTML = '';
+      } else {
+        elCapVInicial.textContent = iniciales(capV.nombre);
+        elCapVNombre.textContent = capV.nombre;
+        elCapVTel.textContent = capV.telefono;
+        elCapVCorreo.textContent = capV.correo;
+
+        elCapVReq.innerHTML = '';
+        (capV.requisitos || []).forEach(r=>{
+          const li = document.createElement('li');
+          li.textContent = r;
+          elCapVReq.appendChild(li);
+        });
+      }
+
+      if(!capF){
+        elCapitFInicial.textContent = '';
+        elCapitFNombre.textContent = '';
+        elCapitFTel.textContent = '';
+        elCapitFCorreo.textContent = '';
+        elCapitFReq.innerHTML = '';
+      } else {
+        elCapitFInicial.textContent = iniciales(capF.nombre);
+        elCapitFNombre.textContent = capF.nombre;
+        elCapitFTel.textContent = capF.telefono;
+        elCapitFCorreo.textContent = capF.correo;
+
+        elCapitFReq.innerHTML = '';
+        (capF.requisitos || []).forEach(r=>{
+          const li = document.createElement('li');
+          li.textContent = r;
+          elCapitFReq.appendChild(li);
+        });
+      }
+    }
+
+
+    function rolCaption(etiquetaBase, idDeporte){
+      // Fútbol y Basquet: Capitán/Capitana
+      if(idDeporte === 'futbol' || idDeporte === 'basquetbol') return etiquetaBase;
+      // Demás: Encargado/Encargada
+      if(etiquetaBase.includes('Varonil')) return etiquetaBase.replace('Capitán', 'Encargado');
+      if(etiquetaBase.includes('Femenil')) return etiquetaBase.replace('Capitana', 'Encargada');
+      return etiquetaBase;
+    }
+
+
+    function setDeporte(d){
+
+      deporteActivo = d;
+
+
+      
+      elTitulo.textContent = d.titulo;
+      elSub.textContent = d.subtitulo;
+      elBadge.textContent = d.categoria;
+
+      // Actualizar etiquetas (Capitán/Capitana vs Encargado/Encargada)
+      const etV = document.getElementById('etiquetaRolV');
+      const etF = document.getElementById('etiquetaRolF');
+      if(etV) etV.textContent = rolCaption('Capitán (Varonil)', d.id);
+      if(etF) etF.textContent = rolCaption('Capitana (Femenil)', d.id);
+      renderNav();
+
+      renderCarousel(d);
+      renderLogros(d);
+      renderCapitanes(d);
+
+
+
+      // No hacemos scroll al cambiar de deporte (se queda arriba).
+
+
+    }
+
+    // Init
+    setDeporte(deporteActivo);
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>
+

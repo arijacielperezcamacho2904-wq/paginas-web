@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CBTa 159 - Técnico en Agropecuario</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <style>
+:root{--cbtn-green:#2f6b3f;--cbtn-green-2:#1f4f2b;}
+    .hero{background:linear-gradient(90deg,var(--cbtn-green-2),var(--cbtn-green));}
+    .footer{background:#0b1220;color:rgba(255,255,255,.82)}
+    .card-hover{transition:transform .25s ease, box-shadow .25s ease;}
+    .card-hover:hover{transform:translateY(-4px);box-shadow:0 .5rem 1rem rgba(0,0,0,.08)!important;}
+    .fade-in-up{opacity:0;transform:translateY(14px);transition:opacity .6s ease, transform .6s ease;}
+    .fade-in-up.is-visible{opacity:1;transform:translateY(0);} 
+
+    .pop-in{opacity:0;transform:scale(.98);transition:opacity .5s ease, transform .5s ease;}
+    .pop-in.is-visible{opacity:1;transform:scale(1);} 
+
+    .btn-anim{transition:transform .15s ease, filter .15s ease, box-shadow .2s ease;}
+    .btn-anim:hover{transform:translateY(-2px);filter:saturate(1.05);box-shadow:0 .5rem 1rem rgba(0,0,0,.08)!important;}
+    .btn-anim:active{transform:translateY(0);}
+
+    .carousel-inner .carousel-item img{transition:transform .9s ease;}
+    .carousel-inner .carousel-item.active img{transform:scale(1.03);} 
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark" style="background:linear-gradient(90deg,var(--cbtn-green-2),var(--cbtn-green))">
+    <div class="container-fluid">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <span class="logo-chip rounded-5 px-3 py-1 text-white fw-bold">CBTa 159</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="alumnos.html">Alumnos</a></li>
+          <li class="nav-item"><a class="nav-link" href="calificaciones.html">Calificaciones</a></li>
+          <li class="nav-item"><a class="nav-link" href="carreras-tecnicas.html">Carreras Técnicas</a></li>
+          <li class="nav-item"><a class="nav-link" href="deportes.html">Deportes</a></li>
+          <li class="nav-item"><a class="nav-link" href="eventos.html">Eventos Importantes</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero py-5">
+    <div class="container">
+<h1 class="display-6 fw-bold text-white pop-in" style="text-shadow:0 10px 30px rgba(0,0,0,.25);">Técnico en Agropecuario</h1>
+<p class="text-white-50 mb-0 pop-in" style="transition-delay:.08s;">Formación práctica para el manejo de recursos y producción con enfoque sustentable.</p>
+    </div>
+  </header>
+
+  <main class="py-5">
+    <div class="container">
+      <div class="row g-4 align-items-stretch">
+        <div class="col-lg-7">
+<div class="card shadow-sm card-hover fade-in-up h-100 pop-in">
+            <div class="card-body">
+              <h2 class="h4 fw-bold mb-3">Un poco de la carrera</h2>
+              <ul class="mb-0">
+                <li>La carrera de Técnico Agropecuario formas profesionales capacitados para mejorar la producción agrícola y pecuaria, manejando cultivos, cría de ganado, y procesando productos derivados con un enfoque sustentable.</li>
+              </ul>
+              <div class="alert alert-success mt-4 mb-0" role="alert">
+                En <strong>Ciudad del Maíz, San Luis Potosí</strong> conectamos tu aprendizaje con la realidad local.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+<div class="card shadow-sm fade-in-up h-100 pop-in">
+            <div class="card-body">
+              <h2 class="h4 fw-bold mb-3">Carrera con salida</h2>
+              <div class="d-flex flex-column gap-2">
+                <div class="p-3 rounded-4 border">
+                  <div class="fw-bold">Práctica continua</div>
+                  <div class="text-muted small">Proyectos por semestre</div>
+                </div>
+                <div class="p-3 rounded-4 border">
+                  <div class="fw-bold">Enfoque sustentable</div>
+                  <div class="text-muted small">Uso responsable de recursos</div>
+                </div>
+                <div class="p-3 rounded-4 border">
+                  <div class="fw-bold">Toma de decisiones</div>
+                  <div class="text-muted small">Organización de procesos</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-5">
+        <h2 class="h3 fw-bold mb-3">Galería del programa</h2>
+        <div id="carouselAgro" class="carousel slide" data-bs-ride="carousel" data-bs-interval="2500">
+          <div class="carousel-indicators">
+            <button type="button" data-bs-target="#carouselAgro" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+            <button type="button" data-bs-target="#carouselAgro" data-bs-slide-to="1" aria-label="Slide 2"></button>
+            <button type="button" data-bs-target="#carouselAgro" data-bs-slide-to="2" aria-label="Slide 3"></button>
+          </div>
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <img src="imagenes/Gemini_Generated_Image_1758qx1758qx1758.png" class="d-block w-100" style="height:500px; object-fit:cover;" alt="Agro 1" />
+              <div class="carousel-caption d-none d-md-block">
+                <h5>Prácticas de campo</h5>
+                <p>Aprende haciendo y aplicando técnicas.</p>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <img src="imagenes/Gemini_Generated_Image_gmivu3gmivu3gmiv.png" class="d-block w-100" style="height:500px; object-fit:cover;" alt="Agro 2" />
+              <div class="carousel-caption d-none d-md-block">
+                <h5>Procesos y producción</h5>
+                <p>Organiza actividades y mejora resultados.</p>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <img src="imagenes/Gemini_Generated_Image_cel1alcel1alcel1.png" class="d-block w-100" style="height:500px; object-fit:cover;" alt="Agro 3" />
+              <div class="carousel-caption d-none d-md-block">
+                <h5>Vinculación local</h5>
+                <p>Conecta tu formación con la ciudad.</p>
+              </div>
+            </div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#carouselAgro" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Anterior</span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#carouselAgro" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Siguiente</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-4 d-grid gap-2 d-sm-flex">
+<a class="btn btn-success btn-anim" href="carreras-tecnicas.html">Volver a carreras</a>
+<a class="btn btn-outline-success btn-anim" href="registro-alumnos.html">Registrar para acceso</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer py-4">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-2">
+      <div>
+        <div class="fw-bold">CBTa 159</div>
+        <div class="small">Centro de Bachillerato Tecnológico Agropecuario</div>
+      </div>
+      <div class="small">© <span id="y"></span> Todos los derechos reservados.</div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+    (function(){
+const els = document.querySelectorAll('.fade-in-up, .pop-in');
+      if(!els.length) return;
+      const obs = new IntersectionObserver((entries)=>{
+        entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('is-visible'); });
+      }, {threshold:0.15});
+      els.forEach(el=>obs.observe(el));
+    })();
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>
+

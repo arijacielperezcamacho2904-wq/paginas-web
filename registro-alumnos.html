@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CBTa 159 - Registro de Alumnos</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <style>
+    :root{--cbtn-green:#2f6b3f;--cbtn-green-2:#1f4f2b;}
+    .hero{background:linear-gradient(90deg,var(--cbtn-green-2),var(--cbtn-green));}
+    .footer{background:#0b1220;color:rgba(255,255,255,.82)}
+
+    /* Animaciones/transiciones */
+    .fade-in-up{opacity:0;transform:translateY(14px);transition:opacity .6s ease, transform .6s ease;}
+    .fade-in-up.is-visible{opacity:1;transform:translateY(0);} 
+    .card-hover{transition:transform .25s ease, box-shadow .25s ease;}
+    .card-hover:hover{transform:translateY(-4px);box-shadow:0 .5rem 1rem rgba(0,0,0,.08)!important;}
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark" style="background:linear-gradient(90deg,var(--cbtn-green-2),var(--cbtn-green))">
+    <div class="container-fluid">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <span class="logo-chip rounded-5 px-3 py-1 text-white fw-bold">CBTa 159</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="alumnos.html">Alumnos</a></li>
+
+          <li class="nav-item"><a class="nav-link" href="calificaciones.html">Calificaciones</a></li>
+          <li class="nav-item"><a class="nav-link" href="deportes.html">Deportes</a></li>
+
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero py-5">
+    <div class="container">
+      <h1 class="display-6 fw-bold text-white">Registro de Alumno</h1>
+      <p class="text-white-50 mb-0">Registra tu CURP y tu información para usar el panel (demo localStorage).</p>
+    </div>
+  </header>
+
+  <main class="py-5">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-7">
+          <div class="card shadow-sm card-hover fade-in-up">
+            <div class="card-body">
+              <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-2">
+                <h2 class="h4 fw-bold mb-0">Registro / Inscripción</h2>
+                <span class="badge text-bg-success rounded-pill">CBTa 159</span>
+              </div>
+
+              <div class="d-flex gap-2 mt-3 mb-3">
+                <button id="tabRegistro" type="button" class="btn btn-success btn-sm" onclick="cbtaModo='registro'">Inscribirme</button>
+              </div>
+
+
+              <p class="text-muted mt-0 mb-4" id="modoHelp">Selecciona tu semestre y registra tus datos.</p>
+
+              <form class="row g-3" onsubmit="event.preventDefault(); cbtaAlumnoRegistrar();">
+                <input type="hidden" id="_semestreTmp" value="" />
+
+                <div class="col-md-6">
+                  <label class="form-label">Nombre completo</label>
+                  <input id="alNombre" class="form-control" required placeholder="Ej. Juan Pérez García" />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">CURP (18)</label>
+                  <input id="alCurp" class="form-control" maxlength="18" required placeholder="Ej. GODE..." />
+                </div>
+
+                <div class="col-12">
+                  <div class="alert alert-secondary mb-2 py-2" role="alert">
+                    <strong id="modeTitle">Registro</strong>
+                    <span id="modeSubtitle" class="text-muted">· Selecciona tu semestre.</span>
+                  </div>
+                </div>
+
+                <div class="col-12">
+                  <label class="form-label">Semestre a inscribir</label>
+                  <select id="alSemestre" class="form-select" required onchange="cbtaActualizarCamposPorSemestre()">
+                    <option value="" selected disabled>Selecciona un semestre</option>
+                    <option value="1">1er Semestre</option>
+                    <option value="3">3er Semestre</option>
+                    <option value="5">5to Semestre</option>
+                  </select>
+                </div>
+
+                <div class="col-12" id="wrapCarrera">
+                  <label class="form-label">Carrera</label>
+                  <select id="alCarrera" class="form-select" required>
+                    <option value="" selected disabled>Selecciona una carrera</option>
+                    <option value="Tecnico en Agropecuario">Tecnico en Agropecuario</option>
+                    <option value="Tecnico en Ofimatica">Tecnico en Ofimatica</option>
+                    <option value="Tecnico en Administracion de Empresas">Tecnico en Administracion de Empresas</option>
+                  </select>
+                  <div class="form-text">Se habilita solo para 3er o 5to semestre.</div>
+                </div>
+
+                <div class="col-12" id="wrapCursoProp" style="display:none;">
+                  <div class="alert alert-info mb-0 py-2" role="alert">
+                    Al seleccionar <strong>1er semestre</strong>, se inscribe al <strong>Curso Propedéutico</strong>.
+                  </div>
+                </div>
+
+                <div class="col-12">
+                  <button class="btn btn-success w-100" id="btnSubmit" type="submit">Inscribirme</button>
+                  <div id="alRegistroMsg" class="text-muted small mt-2"></div>
+                </div>
+
+              </form>
+
+              <div class="mt-3">
+                <a class="btn btn-outline-success w-100" href="alumnos.html">Volver al panel del alumno</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer py-4">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-2">
+      <div>
+        <div class="fw-bold">CBTa 159</div>
+        <div class="small">Centro de Bachillerato Tecnológico Agropecuario</div>
+      </div>
+      <div class="small">© <span id="y"></span> Todos los derechos reservados.</div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    (function(){
+      const els=document.querySelectorAll('.fade-in-up');
+      if(!els.length) return;
+      const obs=new IntersectionObserver((entries)=>{
+        entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('is-visible'); });
+      },{threshold:0.15});
+      els.forEach(el=>obs.observe(el));
+    })();
+
+
+    // ---- CBTa 159 (Demo localStorage) ----
+    const CBTa_KEYS = {
+      alumnos: 'cbta159_alumnos',
+      login: 'cbta159_login'
+    };
+
+    function normalizaCurp(curp){
+      return String(curp || '').trim().toUpperCase();
+    }
+
+    function validaCurp(curp){
+      // Requisito: solo longitud 18 (o 18 dígitos) para no bloquear por regex.
+      const c = normalizaCurp(curp);
+      return c.length === 18;
+    }
+
+
+    function cargarAlumnos(){
+      try{
+        return JSON.parse(localStorage.getItem(CBTa_KEYS.alumnos) || '[]');
+      }catch{
+        return [];
+      }
+    }
+
+    function guardarAlumnos(lista){
+      localStorage.setItem(CBTa_KEYS.alumnos, JSON.stringify(lista));
+    }
+
+    function setLogin(curp){
+      localStorage.setItem(CBTa_KEYS.login, JSON.stringify({curp: normalizaCurp(curp), ts: Date.now()}));
+    }
+
+    function buscarAlumnoPorCurp(curp){
+      const c = normalizaCurp(curp);
+      return cargarAlumnos().find(a => normalizaCurp(a.curp) === c) || null;
+    }
+
+    function cbtaActualizarCamposPorSemestre(){
+      const sem = document.getElementById('alSemestre')?.value;
+      const wrapCarrera = document.getElementById('wrapCarrera');
+      const wrapCursoProp = document.getElementById('wrapCursoProp');
+      const selectCarrera = document.getElementById('alCarrera');
+      if(!wrapCarrera || !wrapCursoProp || !selectCarrera) return;
+
+      if(sem === '1'){
+        wrapCarrera.style.display = 'none';
+        wrapCursoProp.style.display = 'block';
+        selectCarrera.value = '';
+        selectCarrera.required = false;
+      } else {
+        wrapCursoProp.style.display = 'none';
+        wrapCarrera.style.display = 'block';
+        selectCarrera.required = true;
+      }
+    }
+
+    function setTab(modo){
+      window.cbtaModo = modo;
+    }
+
+
+    function setModeUI(modo, alumno){
+      const modeTitle = document.getElementById('modeTitle');
+      const modeSubtitle = document.getElementById('modeSubtitle');
+      const alCurp = document.getElementById('alCurp');
+      const wrapCarrera = document.getElementById('wrapCarrera');
+      const wrapCursoProp = document.getElementById('wrapCursoProp');
+      const selCar = document.getElementById('alCarrera');
+      const selSem = document.getElementById('alSemestre');
+      const btn = document.getElementById('btnSubmit');
+
+      if(!modeTitle || !modeSubtitle || !alCurp || !wrapCarrera || !wrapCursoProp || !selCar || !selSem || !btn) return;
+
+      if(modo === 'reinscripcion'){
+        modeTitle.textContent = 'Reinscripción';
+        modeSubtitle.textContent = '· Tu carrera ya está registrada.';
+        alCurp.disabled = true;
+
+        const semActual = String(alumno.semestre || alumno.semestreActual || '1');
+        let nextSem = semActual;
+        if(semActual === '1') nextSem = '3';
+        if(semActual === '3') nextSem = '5';
+        if(semActual === '5') nextSem = '5';
+        selSem.value = nextSem;
+
+        if(nextSem !== '1'){
+          wrapCarrera.style.display = 'block';
+          wrapCursoProp.style.display = 'none';
+          selCar.disabled = true;
+          selCar.value = alumno.carrera || '';
+        } else {
+          wrapCarrera.style.display = 'none';
+          wrapCursoProp.style.display = 'block';
+          selCar.disabled = false;
+          selCar.value = '';
+        }
+
+        btn.textContent = 'Reinscribirme';
+      } else {
+        // registro
+        modeTitle.textContent = 'Registro';
+        modeSubtitle.textContent = '· Selecciona tu semestre.';
+        alCurp.disabled = false;
+        alCurp.value = alumno?.curp || alCurp.value || '';
+
+        // Reset campos
+        const sem = selSem.value || '';
+        selSem.value = sem;
+        selCar.disabled = false;
+        selCar.value = '';
+
+        // Ajustar visibilidad según semestre actual
+        cbtaActualizarCamposPorSemestre();
+        btn.textContent = 'Registrar';
+      }
+    }
+
+
+    (function init(){
+      cbtaActualizarCamposPorSemestre();
+      // registro SOLO: ignoramos cualquier CURP guardada para reinscripción
+      setTab('registro');
+    })();
+
+    window.cbtaAlumnoRegistrar = function cbtaAlumnoRegistrar(){
+      const nombreCompleto = String(document.getElementById('alNombre').value || '').trim();
+      const curp = normalizaCurp(document.getElementById('alCurp').value);
+      const semestre = document.getElementById('alSemestre').value;
+      const carrera = document.getElementById('alCarrera').value;
+
+      if(!semestre){
+        alert('Selecciona un semestre.');
+        return;
+      }
+
+      if(!nombreCompleto){
+        alert('Ingresa tu nombre completo.');
+        return;
+      }
+      if(!validaCurp(curp)){
+        alert('CURP inválida. Verifica el formato (18 caracteres).');
+        return;
+      }
+      if(semestre !== '1'){
+        if(!carrera){
+          alert('Selecciona una carrera.');
+          return;
+        }
+      }
+
+
+      const existente = buscarAlumnoPorCurp(curp);
+      if(existente){
+        alert('Esa CURP ya está registrada. Inicia sesión con tu CURP desde el panel del alumno.');
+        return;
+      }
+
+      const lista = cargarAlumnos();
+      lista.push({
+        id: String(Date.now()) + '_' + Math.random().toString(16).slice(2),
+        nombreCompleto,
+        curp,
+        carrera: semestre === '1' ? '' : carrera,
+        semestre,
+        tipoIngreso: semestre === '1' ? 'curso-propedéutico' : 'inscripción'
+      });
+
+      guardarAlumnos(lista);
+
+      // Autoiniciar
+      setLogin(curp);
+      
+      const msg = document.getElementById('alRegistroMsg');
+      if(msg) msg.textContent = 'Registro guardado. Sesión iniciada (demo).';
+
+      // Redirigir al panel
+      setTimeout(() => {
+        window.location.href = 'alumnos.html';
+      }, 650);
+    }
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>
+

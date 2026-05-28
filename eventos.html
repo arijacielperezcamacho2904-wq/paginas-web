@@ -1,0 +1,472 @@
+ <!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CBTa 159 - Eventos Importantes</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+  <style>
+    :root{--cbtn-green:#2f6b3f;--cbtn-green-2:#1f4f2b;--cbtn-yellow:#f2c94c;}
+    .hero{background:linear-gradient(90deg,var(--cbtn-green-2),var(--cbtn-green));}
+    .footer{background:#0b1220;color:rgba(255,255,255,.82)}
+
+    .fade-in-up{opacity:0;transform:translateY(14px);transition:opacity .6s ease, transform .6s ease;}
+    .fade-in-up.is-visible{opacity:1;transform:translateY(0);} 
+    .card-hover{transition:transform .25s ease, box-shadow .25s ease;}
+    .card-hover:hover{transform:translateY(-4px);box-shadow:0 .5rem 1rem rgba(0,0,0,.08)!important;}
+
+    .pill-active{background:rgba(47,107,63,.14);border:1px solid rgba(47,107,63,.45);color:#1f4f2b;}
+
+    .event-img{
+      width:100%;
+      height:220px;
+      object-fit:cover;
+      border-radius:14px;
+      background:#0b1220;
+    }
+
+    .agenda-badge{
+      position:absolute;
+      top:14px;
+      right:14px;
+      background:rgba(242,201,76,.92);
+      color:#0b1220;
+      border:1px solid rgba(255,255,255,.35);
+      font-weight:900;
+      border-radius:999px;
+      padding:6px 12px;
+      box-shadow:0 10px 24px rgba(0,0,0,.18);
+      display:none;
+    }
+    .agenda-badge.is-on{display:inline-flex; align-items:center; gap:8px;}
+
+    .small-muted{color:rgba(17,24,39,.65)}
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark" style="background:linear-gradient(90deg,var(--cbtn-green-2),var(--cbtn-green))">
+    <div class="container-fluid">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <span class="logo-chip rounded-5 px-3 py-1 text-white fw-bold">CBTa 159</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="alumnos.html">Alumnos</a></li>
+          <li class="nav-item"><a class="nav-link" href="calificaciones.html">Calificaciones</a></li>
+          <li class="nav-item"><a class="nav-link" href="carreras-tecnicas.html">Carreras Técnicas</a></li>
+          <li class="nav-item"><a class="nav-link" href="deportes.html">Deportes</a></li>
+          <li class="nav-item"><a class="nav-link active" href="eventos.html" aria-current="page">Eventos importantes</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero py-5">
+    <div class="container">
+      <h1 class="display-6 fw-bold text-white fade-in-up" style="text-shadow:0 10px 30px rgba(0,0,0,.25);">Eventos Importantes</h1>
+      <p class="text-white-50 mb-0 fade-in-up" style="transition-delay:.08s;">Calendario de actividades institucionales (demo). Selecciona un evento para ver detalles.</p>
+    </div>
+  </header>
+
+  <main class="py-5">
+    <div class="container">
+      <div class="row g-4 align-items-start">
+        <!-- Filtros -->
+        <div class="col-lg-4">
+          <div class="card shadow-sm card-hover fade-in-up">
+            <div class="card-body">
+              <h2 class="h5 fw-bold mb-3">Filtrar por categoría</h2>
+
+              <div class="d-grid gap-2" id="filtrosGrid">
+                <!-- JS -->
+              </div>
+
+              <hr class="my-4" />
+
+              <div class="small-muted small">
+                <strong>Tu agenda (demo):</strong> los eventos se guardan en <code>localStorage</code>.
+              </div>
+
+              <button class="btn btn-outline-success w-100 mt-3" type="button" onclick="cbtaClearAgenda()">
+                Quitar agenda (demo)
+              </button>
+            </div>
+          </div>
+
+          <div class="card shadow-sm mt-4 fade-in-up">
+            <div class="card-body">
+              <h2 class="h5 fw-bold mb-2">Próximos eventos</h2>
+              <div class="text-muted small">Selecciona uno en la lista (derecha).</div>
+              <div class="mt-3 d-grid gap-2">
+                <button class="btn btn-success" type="button" onclick="cbtaScrollToLista()">Ir a la lista</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lista + Detalle -->
+        <div class="col-lg-8">
+          <div class="card shadow-sm fade-in-up">
+            <div class="card-body">
+              <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2 mb-3">
+                <div>
+                  <h2 class="h4 fw-bold mb-1" id="listTitle">Próximos eventos</h2>
+                  <div class="text-muted small" id="listSubtitle">—</div>
+                </div>
+                <span class="badge text-bg-warning rounded-pill" id="countBadge">0</span>
+              </div>
+
+              <div class="row g-3" id="eventList">
+                <!-- JS -->
+              </div>
+            </div>
+          </div>
+
+          <div class="card shadow-sm card-hover fade-in-up mt-4">
+            <div class="card-body">
+              <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2 mb-3">
+                <div>
+                  <h2 class="h4 fw-bold mb-1" id="detalleTitulo">Evento</h2>
+                  <div class="text-muted small" id="detalleSubtitulo">—</div>
+                </div>
+                <div class="position-relative">
+                  <span id="agendaBadge" class="agenda-badge"><span>✅</span> En mi agenda</span>
+                  <span class="badge text-bg-success rounded-pill" id="detalleCategoria">—</span>
+                </div>
+              </div>
+
+              <img id="detalleImagen" class="event-img" src="" alt="Imagen del evento" />
+
+              <div class="row g-3 mt-2">
+                <div class="col-md-6">
+                  <div class="p-3 rounded-4 border bg-light h-100">
+                    <div class="small text-muted">Fecha</div>
+                    <div class="fw-bold" id="detalleFecha">—</div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="p-3 rounded-4 border bg-light h-100">
+                    <div class="small text-muted">Lugar</div>
+                    <div class="fw-bold" id="detalleLugar">—</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-3">
+                <div class="small text-muted mb-1">Descripción</div>
+                <p class="mb-0" id="detalleDescripcion" style="white-space:pre-line;">—</p>
+              </div>
+
+              <div class="d-flex flex-column flex-sm-row gap-2 mt-4">
+                <button class="btn btn-outline-warning" type="button" onclick="cbtaVerConvocatoria()">Ver convocatoria (demo)</button>
+                <button class="btn btn-success" type="button" onclick="cbtaToggleAgenda()" id="btnAgenda">Agregar a mi agenda</button>
+              </div>
+
+              <div class="alert alert-info mt-3 mb-0" role="alert">
+                <strong>Nota:</strong> Todo es maqueta: la convocatoria no abre archivo real.
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer py-4">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-2">
+      <div>
+        <div class="fw-bold">CBTa 159</div>
+        <div class="small">Centro de Bachillerato Tecnológico Agropecuario</div>
+      </div>
+      <div class="small">© <span id="y"></span> Todos los derechos reservados.</div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    const CBTa_KEYS = {
+      agenda: 'cbta159_agenda_eventos'
+    };
+
+    const CATEGORIAS = [
+      { id: 'todos', label: 'Todas' },
+      { id: 'culturales', label: 'Culturales' },
+      { id: 'academicos', label: 'Académicos' },
+      { id: 'deportivos', label: 'Deportivos' },
+      { id: 'formativos', label: 'Formativos' }
+    ];
+
+    const EVENTOS = [
+      {
+        id: 'fiestas-patrias',
+        titulo: 'Conmemoración de Fiestas Patrias',
+        categoria: 'culturales',
+        fecha: '12 de septiembre · 10:00',
+        lugar: 'Patio Cívico del CBTa 159',
+        imagen: 'imagenes/Gemini_Generated_Image_h0jkylh0jkylh0jk.png',
+        descripcion: "Participación de Banda de Guerra y eventos culturales.\nEnsayo previo y vestimenta institucional.",
+        convocatoria: 'convocatoria-fiesta-patrias.pdf (demo)'
+      },
+      {
+        id: 'feria-tecnologica',
+        titulo: 'Feria Tecnológica y Proyectos',
+        categoria: 'academicos',
+        fecha: '25 de octubre · 09:00',
+        lugar: 'Centro de Innovación y Laboratorios',
+        imagen: 'imagenes/Gemini_Generated_Image_egd3i7egd3i7egd3.png',
+        descripcion: "Presentación de proyectos por semestre.\nEvaluación por jurado docente y vinculación con el entorno.",
+        convocatoria: 'convocatoria-feria-tecnologica.pdf (demo)'
+      },
+      {
+        id: 'taller-emprendimiento',
+        titulo: 'Taller de Emprendimiento Juvenil',
+        categoria: 'formativos',
+        fecha: '08 de noviembre · 11:30',
+        lugar: 'Aula de Innovación',
+        imagen: 'imagenes/Gemini_Generated_Image_pl2fpgpl2fpgpl2f.png',
+        descripcion: "Desarrollo de ideas de negocio y planeación.\nIncluye actividades prácticas y sesión de preguntas.",
+        convocatoria: 'convocatoria-emprendimiento.pdf (demo)'
+      },
+      {
+        id: 'torneo-deportivo',
+        titulo: 'Torneo Deportivo Inter-Planteles',
+        categoria: 'deportivos',
+        fecha: '18 de noviembre · 08:30',
+        lugar: 'Cancha Deportiva Municipal',
+        imagen: 'imagenes/Gemini_Generated_Image_bd6wzybd6wzybd6w.png',
+        descripcion: "Competencias en diferentes disciplinas deportivas.\nEnfoque en disciplina, fair play y convivencia escolar.",
+        convocatoria: 'convocatoria-torneo-deportivo.pdf (demo)'
+      },
+      {
+        id: 'muestra-actividades',
+        titulo: 'Muestra Cultural: Presentaciones y Ensambles',
+        categoria: 'culturales',
+        fecha: '06 de diciembre · 16:00',
+        lugar: 'Auditorio CBTa 159',
+        imagen: 'imagenes/Gemini_Generated_Image_r04bnfr04bnfr04b.png',
+        descripcion: "Exhibición de presentaciones artísticas.\nParticipación de alumnos y grupos institucionales.",
+        convocatoria: 'convocatoria-muestra-cultural.pdf (demo)'
+      }
+    ];
+
+    let filtroActivo = 'todos';
+    let eventoActivoId = EVENTOS[0]?.id || null;
+
+    function normalizaCategoria(cat){
+      return String(cat || '').trim().toLowerCase();
+    }
+
+    function getAgenda(){
+      try {
+        const raw = localStorage.getItem(CBTa_KEYS.agenda);
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function setAgenda(arr){
+      localStorage.setItem(CBTa_KEYS.agenda, JSON.stringify(arr));
+    }
+
+    function isEnAgenda(id){
+      const a = getAgenda();
+      return a.includes(id);
+    }
+
+    function toggleAgenda(id){
+      const a = getAgenda();
+      const idx = a.indexOf(id);
+      if(idx >= 0) a.splice(idx, 1);
+      else a.push(id);
+      setAgenda(a);
+    }
+
+    function categoriaLabel(cat){
+      const c = CATEGORIAS.find(x => x.id === cat);
+      return c ? c.label : cat;
+    }
+
+    function renderFiltros(){
+      const grid = document.getElementById('filtrosGrid');
+      if(!grid) return;
+      grid.innerHTML = '';
+
+      CATEGORIAS.forEach(c =>{
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn btn-light text-start';
+        btn.style.border = '1px solid rgba(0,0,0,.08)';
+        btn.onclick = () => {
+          filtroActivo = c.id;
+          renderEventos();
+          renderFiltros();
+        };
+        btn.innerHTML = c.label;
+
+        if(c.id === filtroActivo){
+          btn.classList.add('pill-active');
+        }
+
+        grid.appendChild(btn);
+      });
+    }
+
+    function eventosFiltrados(){
+      if(filtroActivo === 'todos') return EVENTOS;
+      return EVENTOS.filter(e => normalizaCategoria(e.categoria) === filtroActivo);
+    }
+
+    function prettyCategoria(cat){
+      const map = {
+        culturales: 'Culturales',
+        academicos: 'Académicos',
+        deportivos: 'Deportivos',
+        formativos: 'Formativos'
+      };
+      return map[cat] || cat;
+    }
+
+    function selectEvento(id){
+      eventoActivoId = id;
+      renderDetalle();
+      renderEventos();
+    }
+
+    function getEventoActivo(){
+      return EVENTOS.find(e => e.id === eventoActivoId) || EVENTOS[0];
+    }
+
+    function renderEventos(){
+      const list = document.getElementById('eventList');
+      const title = document.getElementById('listTitle');
+      const sub = document.getElementById('listSubtitle');
+      const badge = document.getElementById('countBadge');
+
+      if(!list) return;
+
+      const arr = eventosFiltrados();
+      title.textContent = 'Próximos eventos';
+      sub.textContent = filtroActivo === 'todos' ? 'Mostrando todos las categorías' : `Filtrado: ${categoriaLabel(filtroActivo)}`;
+      badge.textContent = String(arr.length);
+
+      list.innerHTML = '';
+
+      arr.forEach(e =>{
+        const enAgenda = isEnAgenda(e.id);
+        const isActive = (e.id === eventoActivoId);
+
+        const col = document.createElement('div');
+        col.className = 'col-md-6';
+
+        col.innerHTML = `
+          <div class="p-3 rounded-4 border shadow-sm ${isActive ? 'border-success' : ''} card-hover" role="button" tabindex="0" style="cursor:pointer;">
+            <div class="d-flex align-items-start justify-content-between gap-3">
+              <div style="min-width:0;">
+                <div class="fw-bold">${e.titulo}</div>
+                <div class="text-muted small mt-1">${e.fecha}</div>
+                <div class="small-muted small mt-1">${e.lugar}</div>
+              </div>
+              <div class="text-end">
+                <span class="badge text-bg-success rounded-pill">${prettyCategoria(e.categoria)}</span>
+                ${enAgenda ? '<div class="mt-2 fw-bold text-success">✅ En agenda</div>' : ''}
+              </div>
+            </div>
+            <div class="mt-3">
+              <img src="${e.imagen}" alt="${e.titulo}" style="height:130px; width:100%; object-fit:cover; border-radius:12px; background:#0b1220;" onerror="this.src=\"imagenes/bB2Wn.jpg\"" />
+            </div>
+            <div class="mt-3 d-flex gap-2">
+              <button type="button" class="btn btn-outline-warning btn-sm" onclick="event.stopPropagation(); selectEvento('${e.id}')">Ver detalles</button>
+            </div>
+          </div>
+        `;
+
+        col.firstElementChild.addEventListener('click', ()=>selectEvento(e.id));
+        list.appendChild(col);
+      });
+    }
+
+    function renderDetalle(){
+      const e = getEventoActivo();
+      if(!e) return;
+
+      document.getElementById('detalleTitulo').textContent = e.titulo;
+      document.getElementById('detalleSubtitulo').textContent = 'CBTa 159 · Evento institucional';
+      document.getElementById('detalleCategoria').textContent = prettyCategoria(e.categoria);
+
+      const img = document.getElementById('detalleImagen');
+      img.src = e.imagen;
+      img.onerror = () => { img.src = 'imagenes/bB2Wn.jpg'; };
+
+      document.getElementById('detalleFecha').textContent = e.fecha;
+      document.getElementById('detalleLugar').textContent = e.lugar;
+      document.getElementById('detalleDescripcion').textContent = e.descripcion;
+
+      const badge = document.getElementById('agendaBadge');
+      const btn = document.getElementById('btnAgenda');
+
+      const enAgenda = isEnAgenda(e.id);
+      badge.classList.toggle('is-on', enAgenda);
+      btn.textContent = enAgenda ? 'Quitar de mi agenda' : 'Agregar a mi agenda';
+    }
+
+    function cbtaToggleAgenda(){
+      const e = getEventoActivo();
+      if(!e) return;
+      toggleAgenda(e.id);
+      renderDetalle();
+      renderEventos();
+    }
+
+    function cbtaVerConvocatoria(){
+      const e = getEventoActivo();
+      if(!e) return;
+      alert('Demo: ' + e.convocatoria);
+    }
+
+    function cbtaClearAgenda(){
+      localStorage.removeItem(CBTa_KEYS.agenda);
+      renderDetalle();
+      renderEventos();
+    }
+
+    function cbtaScrollToLista(){
+      const el = document.getElementById('eventList');
+      if(!el) return;
+      el.scrollIntoView({behavior:'smooth', block:'start'});
+    }
+
+    // Fade-in
+    (function(){
+      const els = document.querySelectorAll('.fade-in-up');
+      if(!els.length) return;
+      const obs = new IntersectionObserver((entries)=>{
+        entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('is-visible'); });
+      },{threshold:0.15});
+      els.forEach(el=>obs.observe(el));
+    })();
+
+    // Exponer funciones
+    window.cbtaToggleAgenda = cbtaToggleAgenda;
+    window.cbtaVerConvocatoria = cbtaVerConvocatoria;
+    window.cbtaClearAgenda = cbtaClearAgenda;
+    window.cbtaScrollToLista = cbtaScrollToLista;
+
+    // Init
+    renderFiltros();
+    renderEventos();
+    renderDetalle();
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>
+

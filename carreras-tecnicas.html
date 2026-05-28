@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CBTa 159 - Carreras Técnicas</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <style>
+    :root{--cbtn-green:#2f6b3f;--cbtn-green-2:#1f4f2b;}
+    .hero{background:linear-gradient(90deg,var(--cbtn-green-2),var(--cbtn-green));}
+    .footer{background:#0b1220;color:rgba(255,255,255,.82)}
+
+    /* Animaciones/transiciones */
+    .fade-in-up{opacity:0;transform:translateY(14px);transition:opacity .6s ease, transform .6s ease;}
+    .fade-in-up.is-visible{opacity:1;transform:translateY(0);} 
+
+    .pop-in{opacity:0;transform:scale(.98);transition:opacity .5s ease, transform .5s ease;}
+    .pop-in.is-visible{opacity:1;transform:scale(1);} 
+
+    .card-hover{transition:transform .25s ease, box-shadow .25s ease;}
+    .card-hover:hover{transform:translateY(-4px);box-shadow:0 .5rem 1rem rgba(0,0,0,.08)!important;}
+
+    .btn-anim{transition:transform .15s ease, filter .15s ease, box-shadow .2s ease;}
+    .btn-anim:hover{transform:translateY(-2px);filter:saturate(1.05);box-shadow:0 .5rem 1rem rgba(0,0,0,.08)!important;}
+    .btn-anim:active{transform:translateY(0);}
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark" style="background:linear-gradient(90deg,var(--cbtn-green-2),var(--cbtn-green))">
+    <div class="container-fluid">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <span class="logo-chip rounded-5 px-3 py-1 text-white fw-bold">CBTa 159</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="alumnos.html">Alumnos</a></li>
+          <li class="nav-item"><a class="nav-link" href="calificaciones.html">Calificaciones</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="carreras-tecnicas.html">Carreras Técnicas</a></li>
+          <li class="nav-item"><a class="nav-link" href="deportes.html">Deportes</a></li>
+          <li class="nav-item"><a class="nav-link" href="eventos.html">Eventos Importantes</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero py-5">
+    <div class="container">
+      <h1 class="display-6 fw-bold text-white pop-in">Carreras Técnicas</h1>
+      <p class="text-white-50 mb-0 pop-in" style="transition-delay:.08s;">Conoce las 3 carreras técnicas y la posibilidad de obtener un título de carrera técnica.</p>
+    </div>
+  </header>
+
+  <main class="py-5" style="display:block !important;">
+    <div class="container">
+      <div class="row g-4 mb-4">
+        <div class="col">
+          <div class="p-4 rounded-4 border shadow-sm bg-light fade-in-up">
+            <h2 class="h4 fw-bold mb-2">Carreras técnicas que abarcan casi todo el estudio de Media Superior en la ciudad</h2>
+            <p class="text-muted mb-0">
+              CBTa 159 en <strong>Ciudad del Maíz, San Luis Potosí, México</strong>: elige tu ruta y descubre cómo se conecta con el plan de estudio.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <a href="carrera-agropecuario.html" class="text-decoration-none">
+            <div class="card shadow-sm h-100 card-hover fade-in-up" style="transition-delay:.05s" role="button" aria-label="Ver más del Técnico en Agropecuario">
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center gap-2">
+                  <h2 class="h5 fw-bold mb-0">Técnico en Agropecuario</h2>
+                  <span class="badge text-bg-success rounded-pill">Campo</span>
+                </div>
+                <p class="text-muted mt-3">Formación práctica para el manejo de recursos, producción y procesos agropecuarios con enfoque sustentable.</p>
+                <ul class="mt-3 mb-0">
+                  <li>Campo y laboratorio</li>
+                  <li>Proyectos por semestre</li>
+                  <li>Vinculación con actividades productivas</li>
+                </ul>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <div class="col-lg-4">
+          <a href="carrera-ofimatica.html" class="text-decoration-none">
+            <div class="card shadow-sm h-100 card-hover fade-in-up" style="transition-delay:.12s" role="button" aria-label="Ver más del Técnico en Ofimática">
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center gap-2">
+                  <h2 class="h5 fw-bold mb-0">Técnico en Ofimática</h2>
+                  <span class="badge text-bg-primary rounded-pill">Digital</span>
+                </div>
+                <p class="text-muted mt-3">Desarrollo de habilidades para el trabajo con información, herramientas ofimáticas y soporte administrativo/tecnológico.</p>
+                <ul class="mt-3 mb-0">
+                  <li>Gestión documental</li>
+                  <li>Procesamiento y organización de datos</li>
+                  <li>Competencias digitales para el entorno laboral</li>
+                </ul>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <div class="col-lg-4">
+          <a href="carrera-administracion.html" class="text-decoration-none">
+            <div class="card shadow-sm h-100 card-hover fade-in-up" style="transition-delay:.18s" role="button" aria-label="Ver más del Técnico en Administración de Empresas">
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center gap-2">
+                  <h2 class="h5 fw-bold mb-0">Técnico en Administración de Empresas</h2>
+                  <span class="badge text-bg-warning rounded-pill">Gestión</span>
+                </div>
+                <p class="text-muted mt-3">Aprende a administrar recursos, planear actividades y fortalecer capacidades para la toma de decisiones en organizaciones.</p>
+                <ul class="mt-3 mb-0">
+                  <li>Planeación y gestión</li>
+                  <li>Organización de procesos</li>
+                  <li>Proyectos enfocados a la práctica</li>
+                </ul>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-5">
+        <div class="card shadow-sm fade-in-up">
+          <div class="card-body">
+            <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+              <div>
+                <h2 class="h4 fw-bold mb-1">¿Qué sigue al terminar una carrera técnica?</h2>
+                <p class="text-muted mb-0">Posibilidad de obtener un título de carrera técnica.</p>
+              </div>
+              <span class="badge text-bg-success rounded-pill">Información general</span>
+            </div>
+
+            <div class="row g-4 mt-3">
+              <div class="col-lg-7">
+                <p class="mb-2">
+                  Al concluir satisfactoriamente el plan de estudios de tu carrera técnica y cumplir con los requisitos académicos correspondientes, puedes acceder a la
+                  <strong>posibilidad de obtener un título de carrera técnica</strong>.
+                </p>
+                <p class="text-muted mb-0">
+                  Esta sección es parte de la maqueta/portal informativo; los requisitos exactos dependen de la normatividad vigente y de los procesos institucionales.
+                </p>
+              </div>
+              <div class="col-lg-5">
+                <div class="p-3 rounded-4 border bg-light">
+                  <div class="fw-bold">Recomendación</div>
+                  <div class="text-muted small">Revisa con docentes/coordinación:</div>
+                  <ul class="mb-0 small">
+                    <li>Trayectoria escolar</li>
+                    <li>Servicios/actividades requeridas</li>
+                    <li>Proceso de titulación</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 d-grid gap-2 d-sm-flex">
+              <a class="btn btn-success btn-anim" href="alumnos.html">Ir al panel alumno</a>
+              <a class="btn btn-outline-success btn-anim" href="registro-alumnos.html">Registrar para acceso</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer py-4">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-2">
+      <div>
+        <div class="fw-bold">CBTa 159</div>
+        <div class="small">Centro de Bachillerato Tecnológico Agropecuario</div>
+      </div>
+      <div class="small">© <span id="y"></span> Todos los derechos reservados.</div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    (function(){
+      const els = document.querySelectorAll('.fade-in-up, .pop-in');
+      if(!els.length) return;
+      const obs = new IntersectionObserver((entries)=>{
+        entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('is-visible'); });
+      }, {threshold:0.15});
+      els.forEach(el=>obs.observe(el));
+    })();
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>
+
